@@ -24,6 +24,30 @@
           "value": "这一猜想把整个复平面上的模下界与第二参数的显式区间及倒数函数在正实轴上的完全单调性联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "Alpha equal to one or two is outside the conjecture. Beta zero remains allowed. Both ends of the interval are closed. Order zero occurs among the derivative tests. Reciprocal Gamma poles have zero coefficient.",
+        "correspondence": {
+          "conclusion": "The target conjoins the equivalence of the global lower modulus bound with closed interval membership and the equivalence of interval membership with complete monotonicity of the reciprocal.",
+          "correspondence": "HasSum and existence enforce the actual series. The complex norm and evaluation at the embedded real part express the global bound. ContDiffOn and iteratedDeriv express the positive-axis derivative conditions.",
+          "definitions": "Equation (1.1) supplies the convergent series. Equation (1.4) gives the modulus comparison. The definition before Proposition 3 gives the smoothness, strict positivity and all derivative signs.",
+          "hypotheses": "The parameters are real with one less than alpha, alpha less than two and beta nonnegative. The function itself agrees with equation (1.1) for every positive first parameter, real second parameter and complex argument.",
+          "reviewer": "site-review-f1Bn9bqF981t7VzNMnUOuBAciX_9EegDp86jgX1aS0M",
+          "scope": "The target is the full Conjecture 25 on its open alpha range, including the endpoints of the closed beta interval. The separate questions in Remark 4(b) and Conjecture 26 have their own ranges.",
+          "source_statement": "Conjecture 25, section 4, page 18 of arXiv:2410.11852v4 states the three-condition equivalence for the source Mittag–Leffler function."
+        },
+        "dependencies": "The frozen target imports Mathlib. Its definitions use HasSum, Real.Gamma, the complex norm and real embedding, ContDiffOn, and iteratedDeriv.",
+        "domains": "The series takes two real parameters and a complex argument with positive first parameter. The modulus bound tests all complex arguments. The reciprocal is a real function whose conditions apply on Set.Ioi 0.",
+        "evidence": {
+          "audit_sha256": "04509ca8aee33dc228e5f67a8d6be3b6e3ec638d981dd6b6bebf6742683f6ae9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8583d91f93d2406ff2857453717dacb7cb1369dd0606a103634d5b80be816872"
+        },
+        "nonvacuity": "The series in equation (1.1) supplies an admissible family and fixes each admissible value uniquely. For instance alpha three halves and beta one half satisfy the parameter hypotheses and the interval condition.",
+        "preparer": "site-publication-4d45e9c94eb873fc9c720a7e9d84ade85cb65280",
+        "reviewer": "site-review-f1Bn9bqF981t7VzNMnUOuBAciX_9EegDp86jgX1aS0M",
+        "source_sha256": "38b6b89ff2cfd2c7050e2720f09de79a210926e845579d1a3700be0c5a08d0d9",
+        "target_digest": "d35387354c6a2ceed0133e263d17606bc094957d6a46db991948efebb696c844"
+      },
       "source": {
         "authors": [
           "Roberto Garrappa",
@@ -37,7 +61,7 @@
         "revision": "4d45e9c94eb873fc9c720a7e9d84ade85cb65280",
         "sha256": "38b6b89ff2cfd2c7050e2720f09de79a210926e845579d1a3700be0c5a08d0d9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d35387354c6a2ceed0133e263d17606bc094957d6a46db991948efebb696c844"
     }
   }
