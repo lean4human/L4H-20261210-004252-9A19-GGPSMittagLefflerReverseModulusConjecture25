@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the convergent two-parameter Mittag–Leffler series in equation (1.1).\n\n$$\nE_{\\alpha,\\beta}(z)=\\sum_{k=0}^{\\infty}\\frac{z^k}{\\Gamma(\\alpha k+\\beta)}\n\\qquad(\\alpha>0,\\ \\beta\\in\\mathbb{R},\\ z\\in\\mathbb{C}).\n$$\n\nThe reciprocal Gamma function takes the value zero at the nonpositive integers. For real arguments, $E_{\\alpha,\\beta}$ is real-valued. Complete monotonicity here means that $f$ is smooth and strictly positive on $(0,\\infty)$ and satisfies",
+      "id": "source-series",
+      "lean_fragment": "def GGPS2025MittagLeffler.IsSourceSeries (E : ℝ → ℝ → ℂ → ℂ) : Prop :=\n  ∀ α : ℝ, 0 < α → ∀ β : ℝ, ∀ z : ℂ,\n    HasSum (fun k : ℕ => z ^ k / (Real.Gamma (α * (k : ℝ) + β) : ℂ))\n      (E α β z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the convergent two-parameter Mittag–Leffler series in equation (1.1).\n\n$$\nE_{\\alpha,\\beta}(z)=\\sum_{k=0}^{\\infty}\\frac{z^k}{\\Gamma(\\alpha k+\\beta)}\n\\qquad(\\alpha>0,\\ \\beta\\in\\mathbb{R},\\ z\\in\\mathbb{C}).\n$$",
+      "id": "source-family-existence",
+      "lean_fragment": "  (∃ E : ℝ → ℝ → ℂ → ℂ, GGPS2025MittagLeffler.IsSourceSeries E) ∧\n    ∀ E : ℝ → ℝ → ℂ → ℂ, GGPS2025MittagLeffler.IsSourceSeries E →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of real parameters $1<\\alpha<2$ and $\\beta\\ge0$, the following three conditions are equivalent.\n\n- For every $z\\in\\mathbb{C}$, $|E_{\\alpha,\\beta}(z)|\\ge E_{\\alpha,\\beta}(\\operatorname{Re} z)$.\n- $\\alpha-1\\le\\beta\\le\\alpha$.\n- The reciprocal $x\\mapsto 1/E_{\\alpha,\\beta}(x)$ is completely monotone on $(0,\\infty)$.",
+      "id": "parameter-scope-and-equivalences",
+      "lean_fragment": "      ∀ α : ℝ, ∀ β : ℝ, 1 < α → α < 2 → 0 ≤ β →\n        (((∀ z : ℂ, (E α β (z.re : ℂ)).re ≤ ‖E α β z‖) ↔\n            (α - 1 ≤ β ∧ β ≤ α)) ∧\n          ((α - 1 ≤ β ∧ β ≤ α) ↔\n            ((∀ x : ℝ, 0 < x → 0 < GGPS2025MittagLeffler.reciprocal E α β x) ∧\n              GGPS2025MittagLeffler.CompletelyMonotoneOn\n                (GGPS2025MittagLeffler.reciprocal E α β))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every $z\\in\\mathbb{C}$, $|E_{\\alpha,\\beta}(z)|\\ge E_{\\alpha,\\beta}(\\operatorname{Re} z)$.",
+      "id": "global-modulus-inequality",
+      "lean_fragment": "        (((∀ z : ℂ, (E α β (z.re : ℂ)).re ≤ ‖E α β z‖) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- $\\alpha-1\\le\\beta\\le\\alpha$.",
+      "id": "closed-beta-interval",
+      "lean_fragment": "            (α - 1 ≤ β ∧ β ≤ α)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The reciprocal $x\\mapsto 1/E_{\\alpha,\\beta}(x)$ is completely monotone on $(0,\\infty)$.",
+      "id": "positive-axis-reciprocal",
+      "lean_fragment": "noncomputable def GGPS2025MittagLeffler.reciprocal (E : ℝ → ℝ → ℂ → ℂ)\n    (α β x : ℝ) : ℝ :=\n  1 / (E α β (x : ℂ)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reciprocal Gamma function takes the value zero at the nonpositive integers. For real arguments, $E_{\\alpha,\\beta}$ is real-valued. Complete monotonicity here means that $f$ is smooth and strictly positive on $(0,\\infty)$ and satisfies",
+      "id": "strict-positivity",
+      "lean_fragment": "          ((α - 1 ≤ β ∧ β ≤ α) ↔\n            ((∀ x : ℝ, 0 < x → 0 < GGPS2025MittagLeffler.reciprocal E α β x) ∧\n              GGPS2025MittagLeffler.CompletelyMonotoneOn\n                (GGPS2025MittagLeffler.reciprocal E α β))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reciprocal Gamma function takes the value zero at the nonpositive integers. For real arguments, $E_{\\alpha,\\beta}$ is real-valued. Complete monotonicity here means that $f$ is smooth and strictly positive on $(0,\\infty)$ and satisfies\n\n$$\n(-1)^n f^{(n)}(x)\\ge0\\qquad(n\\in\\mathbb{N},\\ x>0).\n$$",
+      "id": "smoothness-and-signed-derivatives",
+      "lean_fragment": "def GGPS2025MittagLeffler.CompletelyMonotoneOn (h : ℝ → ℝ) : Prop :=\n  ContDiffOn ℝ ⊤ h (Set.Ioi 0) ∧\n    ∀ k : ℕ, ∀ t : ℝ, 0 < t → 0 ≤ (-1) ^ k * iteratedDeriv k h t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4d45e9c94eb873fc9c720a7e9d84ade85cb65280",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states both equivalences for the entire source series family and retains the positive range in the definition of complete monotonicity.",
+      "credit": "Roberto Garrappa, Stefan Gerhold, Marina Popolizio and Thomas Simon state Conjecture 25 in arXiv:2410.11852v4. Their Proposition 14 and Proposition 3 prove the two forward implications.",
+      "motivation": "The conjecture relates a bound on the whole complex plane to a closed interval of second parameters and a property of real derivatives on the positive axis.",
+      "statement": "For every pair of real parameters $1<\\alpha<2$ and $\\beta\\ge0$, the following three conditions are equivalent.\n\n- For every $z\\in\\mathbb{C}$, $|E_{\\alpha,\\beta}(z)|\\ge E_{\\alpha,\\beta}(\\operatorname{Re} z)$.\n- $\\alpha-1\\le\\beta\\le\\alpha$.\n- The reciprocal $x\\mapsto 1/E_{\\alpha,\\beta}(x)$ is completely monotone on $(0,\\infty)$.",
+      "title": "Garrappa–Gerhold–Popolizio–Simon Conjecture 25 on the Reverse Mittag–Leffler Modulus Inequality"
+    },
+    "zh": {
+      "contribution": "冻结目标对满足原文收敛级数的函数族陈述两个等价关系，并保留完全单调函数在正半轴上的严格正值条件。",
+      "credit": "Roberto Garrappa、Stefan Gerhold、Marina Popolizio 与 Thomas Simon 在 arXiv:2410.11852v4 提出猜想 25。命题 14 与命题 3 分别给出链中的两个正向推论。",
+      "motivation": "猜想把整个复平面上的模下界与第二参数的闭区间及正实轴上倒数各阶导数的符号联系起来。",
+      "statement": "对任意实参数 $1<\\alpha<2$ 和 $\\beta\\ge0$，下列三个条件等价。\n\n- 对所有 $z\\in\\mathbb{C}$，均有 $|E_{\\alpha,\\beta}(z)|\\ge E_{\\alpha,\\beta}(\\operatorname{Re} z)$。\n- $\\alpha-1\\le\\beta\\le\\alpha$。\n- 倒数函数 $x\\mapsto 1/E_{\\alpha,\\beta}(x)$ 在 $(0,\\infty)$ 上完全单调。",
+      "title": "Garrappa、Gerhold、Popolizio 与 Simon 关于 Mittag–Leffler 函数反向模不等式的猜想 25"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-004252-9A19-GGPSMittagLefflerReverseModulusConjecture25",
+  "review_scope": {
+    "boundary_cases": "Alpha equal to one or two is outside the conjecture. Beta zero remains allowed. Both ends of the interval are closed. Order zero occurs among the derivative tests. Reciprocal Gamma poles have zero coefficient.",
+    "correspondence": {
+      "conclusion": "The target conjoins the equivalence of the global lower modulus bound with closed interval membership and the equivalence of interval membership with complete monotonicity of the reciprocal.",
+      "correspondence": "HasSum and existence enforce the actual series. The complex norm and evaluation at the embedded real part express the global bound. ContDiffOn and iteratedDeriv express the positive-axis derivative conditions.",
+      "definitions": "Equation (1.1) supplies the convergent series. Equation (1.4) gives the modulus comparison. The definition before Proposition 3 gives the smoothness, strict positivity and all derivative signs.",
+      "hypotheses": "The parameters are real with one less than alpha, alpha less than two and beta nonnegative. The function itself agrees with equation (1.1) for every positive first parameter, real second parameter and complex argument.",
+      "reviewer": "site-review-f1Bn9bqF981t7VzNMnUOuBAciX_9EegDp86jgX1aS0M",
+      "scope": "The target is the full Conjecture 25 on its open alpha range, including the endpoints of the closed beta interval. The separate questions in Remark 4(b) and Conjecture 26 have their own ranges.",
+      "source_statement": "Conjecture 25, section 4, page 18 of arXiv:2410.11852v4 states the three-condition equivalence for the source Mittag–Leffler function."
+    },
+    "dependencies": "The frozen target imports Mathlib. Its definitions use HasSum, Real.Gamma, the complex norm and real embedding, ContDiffOn, and iteratedDeriv.",
+    "domains": "The series takes two real parameters and a complex argument with positive first parameter. The modulus bound tests all complex arguments. The reciprocal is a real function whose conditions apply on Set.Ioi 0.",
+    "nonvacuity": "The series in equation (1.1) supplies an admissible family and fixes each admissible value uniquely. For instance alpha three halves and beta one half satisfy the parameter hypotheses and the interval condition.",
+    "preparer": "site-publication-4d45e9c94eb873fc9c720a7e9d84ade85cb65280",
+    "reviewer": "site-review-f1Bn9bqF981t7VzNMnUOuBAciX_9EegDp86jgX1aS0M",
+    "source_sha256": "38b6b89ff2cfd2c7050e2720f09de79a210926e845579d1a3700be0c5a08d0d9",
+    "target_digest": "d35387354c6a2ceed0133e263d17606bc094957d6a46db991948efebb696c844"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roberto Garrappa",
+      "Stefan Gerhold",
+      "Marina Popolizio",
+      "Thomas Simon"
+    ],
+    "locator": "arXiv:2410.11852v4, Section 4, Conjecture 25, p. 18. Equation (1.1) is on p. 1, equation (1.4) on p. 2, and complete monotonicity is defined immediately before Proposition 3 on p. 3.",
+    "path": "README.md",
+    "prior_credit": "Garrappa, Gerhold, Popolizio and Simon prove that the global inequality implies the interval condition in Proposition 14 and that the interval condition implies complete monotonicity in Proposition 3. Corollary 7 gives the bound outside a compact subset for 1 < α < 2 and α − 1 < β ≤ α.",
+    "revision": "4d45e9c94eb873fc9c720a7e9d84ade85cb65280",
+    "sha256": "38b6b89ff2cfd2c7050e2720f09de79a210926e845579d1a3700be0c5a08d0d9"
+  },
+  "source_digest": "38b6b89ff2cfd2c7050e2720f09de79a210926e845579d1a3700be0c5a08d0d9",
+  "sources": {
+    "README.md": {
+      "sha256": "38b6b89ff2cfd2c7050e2720f09de79a210926e845579d1a3700be0c5a08d0d9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The convergent series in Garrappa, Gerhold, Popolizio and Simon, equation (1.1).\nThe reciprocal Gamma coefficient is zero at a pole. -/\ndef GGPS2025MittagLeffler.IsSourceSeries (E : ℝ → ℝ → ℂ → ℂ) : Prop :=\n  ∀ α : ℝ, 0 < α → ∀ β : ℝ, ∀ z : ℂ,\n    HasSum (fun k : ℕ => z ^ k / (Real.Gamma (α * (k : ℝ) + β) : ℂ))\n      (E α β z)\n\nnoncomputable def GGPS2025MittagLeffler.reciprocal (E : ℝ → ℝ → ℂ → ℂ)\n    (α β x : ℝ) : ℝ :=\n  1 / (E α β (x : ℂ)).re\n\ndef GGPS2025MittagLeffler.CompletelyMonotoneOn (h : ℝ → ℝ) : Prop :=\n  ContDiffOn ℝ ⊤ h (Set.Ioi 0) ∧\n    ∀ k : ℕ, ∀ t : ℝ, 0 < t → 0 ≤ (-1) ^ k * iteratedDeriv k h t\n\n/-- Conjecture 25 of arXiv:2410.11852v4, p. 18.\nThe global inequality and complete monotonicity are each equivalent to membership\nin the specified closed interval. -/\ndef wishpool_target_prop : Prop :=\n  (∃ E : ℝ → ℝ → ℂ → ℂ, GGPS2025MittagLeffler.IsSourceSeries E) ∧\n    ∀ E : ℝ → ℝ → ℂ → ℂ, GGPS2025MittagLeffler.IsSourceSeries E →\n      ∀ α : ℝ, ∀ β : ℝ, 1 < α → α < 2 → 0 ≤ β →\n        (((∀ z : ℂ, (E α β (z.re : ℂ)).re ≤ ‖E α β z‖) ↔\n            (α - 1 ≤ β ∧ β ≤ α)) ∧\n          ((α - 1 ≤ β ∧ β ≤ α) ↔\n            ((∀ x : ℝ, 0 < x → 0 < GGPS2025MittagLeffler.reciprocal E α β x) ∧\n              GGPS2025MittagLeffler.CompletelyMonotoneOn\n                (GGPS2025MittagLeffler.reciprocal E α β))))\n",
+    "state": "preparing",
+    "target_digest": "d35387354c6a2ceed0133e263d17606bc094957d6a46db991948efebb696c844"
+  },
+  "target_id": "proposition"
+}

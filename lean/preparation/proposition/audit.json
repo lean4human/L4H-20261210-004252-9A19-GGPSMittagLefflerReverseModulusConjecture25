@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At nonpositive integer Gamma arguments the reciprocal coefficient is zero. The convention includes the index-zero term at beta zero.",
+      "clause": "source-series",
+      "conclusion": "For each admissible triple, the geometric argument power and affine Gamma input in the summand give the convergent series in equation (1.1).",
+      "definitions": "HasSum identifies the value with the sum of z to the index power divided by the real Gamma value embedded in the complex field.",
+      "dependencies": "This clause uses Mathlib HasSum, totalized Real.Gamma, complex division, and the usual natural powers.",
+      "hypotheses": "The source definition has only the positive first-parameter restriction. The conjecture later restricts the second parameter to be nonnegative.",
+      "nonvacuity": "A convergent sum determines one value for each admissible triple. Real arguments yield real values because all partial sums lie on the closed real axis.",
+      "quantifiers": "The coefficient index runs over all natural numbers from zero, the first parameter is positive real, the second parameter is arbitrary real, and the argument is complex.",
+      "scope_and_credit": "The literal series is the four paper authors’ equation (1.1). The Lean definition has the same real parameter domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Family values at nonpositive first parameters are unrestricted by the defining series. Every use in the conjecture has positive first parameter.",
+      "clause": "source-family-existence",
+      "conclusion": "The explicit existential retains the convergent function supplied in the paper and makes the following universal conjecture nonvacuous.",
+      "definitions": "IsSourceSeries is the full family of HasSum equations. For each positive first parameter the sum is unique at every real second parameter and complex argument.",
+      "dependencies": "The interpretation uses uniqueness of HasSum in the complex field and the paper’s statement of the series with all admissible arguments.",
+      "hypotheses": "The defining equation is assumed for the universal family binder and required to be realized by at least one family in the first conjunct.",
+      "nonvacuity": "The family obtained from the convergent series of equation (1.1), with arbitrary values for nonpositive first parameters, witnesses the existential.",
+      "quantifiers": "The existential binds a full function family simultaneously. The next binder covers every such family satisfying the source series.",
+      "scope_and_credit": "The existence conjunct formalizes the function used by the paper. The independent verification of an executable Lean solution is a later obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The alpha boundaries one and two are excluded by the displayed conjecture. Beta zero remains in the domain, and both interval endpoints are included.",
+      "clause": "parameter-scope-and-equivalences",
+      "conclusion": "The two iff propositions are conjoined, giving all four implications of the chain and hence pairwise equivalence of its three conditions.",
+      "definitions": "The three conditions are the global modulus bound, membership in the closed interval, and complete monotonicity of the positive-axis reciprocal.",
+      "dependencies": "The theorem body uses the source-family hypothesis and Mathlib real and complex types with the two problem-specific function definitions.",
+      "hypotheses": "Lean requires one less than alpha, alpha less than two, and zero less than or equal to beta. These premises preserve the domain of the conjecture.",
+      "nonvacuity": "The parameter pair alpha three halves and beta one half satisfies all outer restrictions, so the parameter implications are substantive.",
+      "quantifiers": "Every real alpha and real beta in the stated domain is in scope, and both equivalences occur under the same parameter binders.",
+      "scope_and_credit": "The chain is Garrappa, Gerhold, Popolizio and Simon’s Conjecture 25. Proposition 14 and Proposition 3 supply the two forward implications.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The global quantifier includes imaginary-axis points, negative real points, and zero. No compact-set exception occurs in this condition.",
+      "clause": "global-modulus-inequality",
+      "conclusion": "The inequality in Lean places the evaluation at the real part below the complex modulus, which is the same direction as equation (1.4).",
+      "definitions": "The complex norm is the modulus of E at z. The real part of E at the real embedding of z.re equals the real-valued source series.",
+      "dependencies": "This comparison uses the real embedding into the complex field, the complex norm, and the reality of the series at real arguments.",
+      "hypotheses": "The three outer parameter restrictions and IsSourceSeries apply to the inequality. The complex argument itself has no sign premise.",
+      "nonvacuity": "There are admissible parameter pairs and nonreal complex arguments, so the globally quantified comparison is meaningful on the full plane.",
+      "quantifiers": "For each admissible real parameter pair the first condition quantifies over every complex z, including both open half-planes and the real axis.",
+      "scope_and_credit": "Equation (1.4) and the first condition of Conjecture 25 specify this full-plane scope. Corollary 7 only supplies the stated exterior bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included. Beta zero is in the outer domain and lies below the interval because alpha is strictly greater than one.",
+      "clause": "closed-beta-interval",
+      "conclusion": "Both weak inequalities express membership in the exact source interval from alpha minus one to alpha.",
+      "definitions": "The interval membership is the conjunction of alpha minus one at most beta and beta at most alpha.",
+      "dependencies": "The interval clause uses real subtraction, the real order, and conjunction. The series family is shared with the neighboring conditions.",
+      "hypotheses": "Here one is strictly less than alpha, alpha is strictly less than two, and beta is nonnegative by the outer assumptions.",
+      "nonvacuity": "The closed interval has length one and includes the example beta one half for alpha three halves.",
+      "quantifiers": "For each pair of real parameters in the outer domain, the same closed interval condition appears in both equivalences.",
+      "scope_and_credit": "The paper uses this interval in Conjecture 25 and Proposition 3. The strict lower bound in Corollary 7 is that corollary’s own hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The complete-monotonicity assertion excludes zero. Totalized division at a possible zero denominator cannot satisfy the explicit strict positivity conjunct.",
+      "clause": "positive-axis-reciprocal",
+      "conclusion": "This definition supplies the same function x mapped to one over E of x as the paper’s third condition.",
+      "definitions": "The function evaluates E at the real argument embedded in the complex field, reads its real value, and forms the real reciprocal.",
+      "dependencies": "The correspondence uses the real-axis reality of equation (1.1), real division and the stated positivity conjunct.",
+      "hypotheses": "The E family obeys the defining series. Positivity of the reciprocal is separately required throughout the positive half-axis in the third condition.",
+      "nonvacuity": "For the conjecture domain on positive inputs the series has nonnegative terms and at least one strictly positive term, including when beta is zero.",
+      "quantifiers": "The reciprocal is a real function at fixed alpha and beta. The assertion of complete monotonicity ranges over all positive real inputs.",
+      "scope_and_credit": "The paper’s reciprocal in Proposition 3 and Conjecture 25 is the reciprocal of the positive-input real-axis evaluation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict order excludes reciprocal value zero at every positive input. There is no positivity condition on the value at x zero.",
+      "clause": "strict-positivity",
+      "conclusion": "The result is a positive reciprocal value at each point in the open positive half-axis, as required by the paper’s codomain.",
+      "definitions": "The paper gives the codomain of a completely monotone function as the positive reals, and the Lean clause states this property directly.",
+      "dependencies": "This conjunct uses the defined real reciprocal and the strict real order, paired with the Mathlib smoothness and derivative conditions.",
+      "hypotheses": "Strict positivity is one part of the third condition. The adjacent conjunct requires smoothness and every signed derivative inequality.",
+      "nonvacuity": "For beta zero the index-one term is positive at each positive input since alpha is positive, so the positivity interpretation is consistent.",
+      "quantifiers": "The positivity conjunct quantifies over every real x with x strictly greater than zero, at the fixed admissible parameter pair.",
+      "scope_and_credit": "The strictly positive codomain comes from the definition immediately before Proposition 3 and is retained in Conjecture 25.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero is included, and zero is excluded from the input domain. Ordinary real derivatives agree with the local open-domain interpretation there.",
+      "clause": "smoothness-and-signed-derivatives",
+      "conclusion": "The derivative product is required to be at least zero at each allowed point and order, together with smoothness on the domain.",
+      "definitions": "ContDiffOn at order top expresses smoothness. Multiplication of iteratedDeriv by negative one to the natural order gives the required signed derivative.",
+      "dependencies": "This definition uses Mathlib ContDiffOn, Set.Ioi and iteratedDeriv. The target pairs it with a separate strictly positive range condition.",
+      "hypotheses": "Each derivative evaluation has the sole point restriction of strict positivity. The reference function is the reciprocal in the second iff.",
+      "nonvacuity": "The positive half-line is nonempty and the natural orders include zero and one, so smoothness and successive sign conditions are substantive.",
+      "quantifiers": "The sign condition ranges over every natural order and every positive real point. The smoothness condition covers the entire open positive half-line.",
+      "scope_and_credit": "These are the smoothness and derivative signs of the four authors’ definition just before Proposition 3, used again in Conjecture 25.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8583d91f93d2406ff2857453717dacb7cb1369dd0606a103634d5b80be816872",
+  "repository": "lean4human/L4H-20261210-004252-9A19-GGPSMittagLefflerReverseModulusConjecture25",
+  "reviewer_operation": "site-review-f1Bn9bqF981t7VzNMnUOuBAciX_9EegDp86jgX1aS0M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clause map covers the entire manuscript statement and its defining assumptions. It includes the source series domain, convergence, Gamma pole convention, reality at real arguments and existence of the family. The map follows all external parameter restrictions, the global modulus comparison, both bounds of the closed interval, the real-axis reciprocal, and the smoothness, strict positivity and derivative signs on the positive half-line. The two biconditionals preserve all four implications of the displayed chain on page 18. Proposition 14 supplies the implication from the global bound to the interval, and Proposition 3 supplies the implication from the interval to complete monotonicity.",
+  "source_digest": "38b6b89ff2cfd2c7050e2720f09de79a210926e845579d1a3700be0c5a08d0d9",
+  "target_id": "proposition"
+}
